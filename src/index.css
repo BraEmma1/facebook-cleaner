@@ -1,0 +1,111 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  body {
+    @apply bg-canvas text-ink font-sans antialiased;
+    /* The window frame is draggable; text selection inside it is not wanted. */
+    -webkit-font-smoothing: antialiased;
+    overflow: hidden;
+  }
+
+  /* Scrollbars are styled rather than hidden: on a data-dense screen, knowing
+     how much list is left matters more than the extra few pixels. */
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply rounded-full;
+    background-color: theme('colors.hairline');
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background-color: theme('colors.ink.faint');
+  }
+
+  :focus-visible {
+    @apply outline-none ring-2 ring-accent/70 ring-offset-2 ring-offset-canvas;
+  }
+}
+
+@layer components {
+  .card {
+    @apply rounded-card border border-hairline bg-surface;
+  }
+
+  .card-pad {
+    @apply card p-5;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-medium
+           transition-all duration-150 disabled:cursor-not-allowed disabled:opacity-40;
+  }
+
+  .btn-primary {
+    @apply btn bg-accent text-canvas hover:bg-cyan-300 active:scale-[0.98];
+  }
+
+  .btn-danger {
+    @apply btn bg-danger text-white hover:bg-rose-400 active:scale-[0.98];
+  }
+
+  .btn-ghost {
+    @apply btn border border-hairline bg-elevated text-ink hover:border-ink-faint hover:bg-hairline;
+  }
+
+  .btn-quiet {
+    @apply btn text-ink-muted hover:bg-elevated hover:text-ink;
+  }
+
+  .input {
+    @apply w-full rounded-lg border border-hairline bg-elevated px-3 py-2 text-sm text-ink
+           placeholder:text-ink-faint focus:border-accent focus:outline-none;
+  }
+
+  .label {
+    @apply mb-1.5 block text-xs font-medium uppercase tracking-wider text-ink-muted;
+  }
+
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-full border border-hairline px-2.5 py-1
+           text-xs font-medium text-ink-muted;
+  }
+
+  .chip-active {
+    @apply border-accent/50 bg-accent-soft text-accent;
+  }
+
+  .table-cell {
+    @apply px-3 py-2.5 text-sm;
+  }
+}
+
+/* Respect the OS "reduce motion" setting: this app runs long jobs with
+   continuous animation, which is exactly the case that setting exists for. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
